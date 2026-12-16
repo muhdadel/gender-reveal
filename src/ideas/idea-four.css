@@ -1,7 +1,7 @@
 .idea-four {
   min-height: 100dvh;
   overflow-x: hidden;
-  padding: calc(3.2rem + env(safe-area-inset-top)) 0.9rem calc(2rem + env(safe-area-inset-bottom));
+  padding: calc(3.2rem + env(safe-area-inset-top)) 0.9rem calc(4.5rem + env(safe-area-inset-bottom));
   background:
     radial-gradient(ellipse at 15% 0%, rgba(232, 196, 206, 0.45), transparent 42%),
     radial-gradient(ellipse at 90% 8%, rgba(197, 213, 234, 0.5), transparent 40%),
