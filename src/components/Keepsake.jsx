@@ -6,8 +6,8 @@ export function Keepsake({ variant = 'gallery' }) {
       <div className="keepsake-photo">
         <img
           src={sonar}
-          width="1280"
-          height="720"
+          width="713"
+          height="574"
           alt="Ultrasound photograph of our baby"
           draggable="false"
           decoding="async"
