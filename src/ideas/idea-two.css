@@ -1,0 +1,322 @@
+.idea-two {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(232, 196, 206, 0.35), transparent 42%),
+    radial-gradient(ellipse at 90% 10%, rgba(197, 213, 234, 0.4), transparent 40%),
+    #f6f1e8;
+  color: #322734;
+  touch-action: pan-y;
+}
+
+.idea-two h2 {
+  margin: 0.2rem 0 0.45rem;
+  font-size: clamp(1.7rem, 6.4vw, 2.7rem);
+  line-height: 1.05;
+}
+
+.idea-two .display {
+  font-size: clamp(1.85rem, 7.5vw, 3rem);
+}
+
+.i2-progress {
+  display: flex;
+  gap: 0.35rem;
+  padding: calc(0.55rem + env(safe-area-inset-top)) 5.5rem 0.15rem 0.85rem;
+}
+
+.i2-progress button {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.i2-progress button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(111, 85, 52, 0.22);
+}
+
+.i2-progress button.is-done::before,
+.i2-progress button.is-on::before {
+  background: #6f5534;
+}
+
+.i2-viewport {
+  container-type: inline-size;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.i2-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(calc(var(--i) * -100cqi), 0, 0);
+}
+
+.idea-two.is-still .i2-track,
+.idea-two.is-still .i2-flip-inner {
+  transition: none;
+}
+
+.i2-slide {
+  flex: 0 0 100cqi;
+  width: 100cqi;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.4rem 1.05rem 5.4rem;
+  box-sizing: border-box;
+}
+
+.i2-sub,
+.i2-note {
+  max-width: 28rem;
+  margin: 0.35rem 0 0.7rem;
+  color: #5e5368;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.idea-two .keepsake.compact {
+  width: min(78vw, 340px);
+  margin-bottom: 0.35rem;
+}
+
+.idea-two .keepsake.gallery {
+  width: min(100%, 460px);
+  margin-bottom: 0.75rem;
+}
+
+.i2-hold {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  margin-top: 0.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: #2e2636;
+  color: #f8f3ec;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.15;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem;
+}
+
+.i2-hold svg {
+  position: absolute;
+  inset: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  pointer-events: none;
+}
+
+.i2-ring-track,
+.i2-ring-fill {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.i2-ring-track {
+  stroke: rgba(228, 208, 168, 0.35);
+}
+
+.i2-ring-fill {
+  stroke: #e4d0a8;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.i2-text {
+  margin-top: 0.75rem;
+  border: 0;
+  background: transparent;
+  color: #6f5534;
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.i2-teams {
+  display: grid;
+  width: min(100%, 420px);
+  gap: 0.65rem;
+}
+
+.i2-guess {
+  position: relative;
+  isolation: isolate;
+  min-height: 76px;
+  border-radius: 20px;
+  border: 1px solid rgba(184, 149, 106, 0.4);
+  background: rgba(255, 250, 244, 0.88);
+  color: #322734;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.i2-guess strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.i2-guess em {
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6f5534;
+}
+
+.i2-girl.is-picked {
+  border-color: rgba(201, 139, 155, 0.8);
+  background: linear-gradient(180deg, rgba(231, 196, 206, 0.45), #fffaf4);
+}
+
+.i2-boy.is-picked {
+  border-color: rgba(126, 155, 184, 0.85);
+  background: linear-gradient(180deg, rgba(197, 213, 234, 0.55), #fffaf4);
+}
+
+.i2-flips {
+  width: min(100%, 420px);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.i2-flip {
+  width: 100%;
+  height: 84px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  perspective: 900px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.i2-flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.i2-flip.is-flipped .i2-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.i2-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.6rem;
+  border-radius: 18px;
+  border: 1px solid rgba(184, 149, 106, 0.42);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.i2-front {
+  background: rgba(255, 250, 244, 0.7);
+  color: #6f5534;
+  letter-spacing: 0.04em;
+}
+
+.i2-back {
+  background: #fffaf4;
+  transform: rotateY(180deg);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+  font-weight: 600;
+}
+
+.idea-two .count-grid {
+  width: min(100%, 420px);
+  margin-top: 0.8rem;
+}
+
+.i2-cta {
+  margin-top: 1rem;
+}
+
+.i2-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.45rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(246, 241, 232, 0), rgba(246, 241, 232, 0.94) 35%);
+}
+
+.i2-nav button {
+  min-height: 48px;
+  min-width: 96px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 149, 106, 0.5);
+  background: rgba(255, 250, 244, 0.94);
+  color: #322734;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.i2-nav .is-next {
+  margin-left: auto;
+  background: #2e2636;
+  color: #f8f3ec;
+  border-color: transparent;
+}
+
+.i2-nav button:disabled {
+  opacity: 0.35;
+}
+
+@media (min-width: 720px) {
+  .i2-teams,
+  .i2-flips {
+    width: min(100%, 520px);
+  }
+}
