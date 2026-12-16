@@ -74,7 +74,9 @@ export function IdeaFour() {
       <header className="i4-head">
         <p className="eyebrow">A mischievous invitation</p>
         <h1>{done ? 'You caught the evening.' : 'Pop the secret.'}</h1>
-        <p className="i4-taunt" aria-live="polite">{taunt}</p>
+        <p className="i4-taunt" aria-live="polite">
+          {done ? 'Every balloon kept the secret. Saturday will not.' : taunt}
+        </p>
       </header>
 
       {!done && (
