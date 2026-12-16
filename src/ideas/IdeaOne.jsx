@@ -8,7 +8,6 @@ import { Particles } from '../components/Particles';
 import { Teams } from '../components/Teams';
 import { Ultrasound } from '../components/Ultrasound';
 import { usePrefersReducedMotion } from '../hooks';
-import { IdeasLink } from '../studio/IdeasLink';
 
 export function IdeaOne() {
   const reduce = usePrefersReducedMotion();
@@ -89,7 +88,6 @@ export function IdeaOne() {
 
   return (
     <>
-      <IdeasLink />
       <Atmosphere />
       <Particles />
       <Opening phase={phase} onOpen={openInvitation} />
