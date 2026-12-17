@@ -1,13 +1,23 @@
 import { useEffect, useState } from 'react';
+import { cleanName, guestId, saveGuess } from '../guesses';
 import { useReveal } from '../hooks';
 import { HeartIcon, StarIcon } from './Marks';
 
 const STORAGE_KEY = 'little-secret-guess';
+const NAME_KEY = 'little-secret-name';
 
 const COPY = {
   girl: 'Team Girl it is — a lovely guess. Saturday still keeps the secret.',
   boy: 'Team Boy it is — a lovely guess. Saturday still keeps the secret.',
 };
+
+function readName() {
+  try {
+    return localStorage.getItem(NAME_KEY) || '';
+  } catch {
+    return '';
+  }
+}
 
 function readGuess() {
   try {
@@ -21,7 +31,9 @@ function readGuess() {
 export function Teams({ active }) {
   const ref = useReveal(active);
   const [pick, setPick] = useState(readGuess);
+  const [name, setName] = useState(readName);
   const [burst, setBurst] = useState(null);
+  const [status, setStatus] = useState('');
 
   useEffect(() => {
     if (!burst) return undefined;
@@ -29,13 +41,35 @@ export function Teams({ active }) {
     return () => window.clearTimeout(id);
   }, [burst]);
 
-  const choose = (side) => {
+  const choose = async (side) => {
+    const written = cleanName(name);
+    if (!written) {
+      setStatus('Write your name first, then pick a side.');
+      document.getElementById('guest-name')?.focus();
+      return;
+    }
+
     setPick(side);
+    setName(written);
     setBurst(side);
+    setStatus('Writing your guess down…');
     try {
       localStorage.setItem(STORAGE_KEY, side);
+      localStorage.setItem(NAME_KEY, written);
     } catch {
-      /* Guessing still works if storage is unavailable. */
+      /* The guess can still be sent if this phone cannot store it. */
+    }
+
+    try {
+      await saveGuess({
+        id: guestId(),
+        name: written,
+        guess: side,
+        at: new Date().toISOString(),
+      });
+      setStatus(`${COPY[side]} We wrote it down.`);
+    } catch {
+      setStatus('We kept your guess on this phone, but it did not reach the list. Try that side again.');
     }
   };
 
@@ -47,8 +81,24 @@ export function Teams({ active }) {
           Team Pink <span className="or">or</span> Team Blue?
         </h2>
         <p className="lede">
-          Two possibilities. One sweet secret. Choose a side, just for the joy of guessing.
+          Two possibilities. One sweet secret. Write your name, then choose a side.
         </p>
+        <label className="guess-name" htmlFor="guest-name">
+          Your name
+          <input
+            id="guest-name"
+            name="guest-name"
+            autoComplete="name"
+            enterKeyHint="done"
+            maxLength={40}
+            placeholder="So we remember your guess"
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+              if (status) setStatus('');
+            }}
+          />
+        </label>
         <div className="team-grid" role="group" aria-label="Playful team guess">
           <TeamCard
             side="girl"
@@ -70,7 +120,7 @@ export function Teams({ active }) {
           />
         </div>
         <p className="guess-note" aria-live="polite">
-          {pick ? COPY[pick] : 'No one knows yet — not even us.'}
+          {status || (pick ? COPY[pick] : 'No one knows yet — not even us.')}
         </p>
       </div>
     </section>
