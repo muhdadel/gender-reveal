@@ -122,6 +122,9 @@ export function Teams({ active }) {
         <p className="guess-note" aria-live="polite">
           {status || (pick ? COPY[pick] : 'No one knows yet — not even us.')}
         </p>
+        <a className="guess-board" href="#tally">
+          See everyone's guesses
+        </a>
       </div>
     </section>
   );

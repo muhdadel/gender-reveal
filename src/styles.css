@@ -822,6 +822,20 @@ h2 em,
   font-weight: 300;
 }
 
+.guess-board {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 0.4rem;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid rgba(184, 149, 106, 0.7);
+  border-radius: 999px;
+  color: var(--gold-deep);
+  font-size: 0.98rem;
+  text-decoration: none;
+}
+
 .invite-card {
   position: relative;
   max-width: 640px;
