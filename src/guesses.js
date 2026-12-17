@@ -1,4 +1,5 @@
 const BIN = 'https://api.npoint.io/2522fb65cdba2453fd8c';
+const FRESH = 'https://www.npoint.io/documents/2522fb65cdba2453fd8c';
 const GUEST_KEY = 'little-secret-guest';
 
 export function guestId() {
@@ -33,10 +34,11 @@ function isGuess(item) {
 }
 
 export async function loadGuesses() {
-  const response = await fetch(`${BIN}?t=${Date.now()}`, { cache: 'no-store' });
+  const response = await fetch(`${FRESH}?t=${Date.now()}`, { cache: 'no-store' });
   if (!response.ok) throw new Error('The list could not be read.');
   const data = await response.json();
-  return Array.isArray(data) ? data.filter(isGuess) : [];
+  const list = Array.isArray(data) ? data : data?.contents;
+  return Array.isArray(list) ? list.filter(isGuess) : [];
 }
 
 export async function saveGuess(entry) {
